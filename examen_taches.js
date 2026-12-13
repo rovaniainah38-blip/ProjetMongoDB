@@ -1,0 +1,5 @@
+const b = db.getSiblingDB("uaz_tickets");
+b.dropDatabase();
+const titres = ["Sauvegarder la base de la scolarité","Mettre à jour les antivirus","Changer le switch du bureau 3","Installer Office sur 5 postes","Réparer l'imprimante du secrétariat","Créer les comptes des nouveaux étudiants","Vérifier la climatisation de la salle serveur","Renouveler le certificat du site","Nettoyer les câbles de la salle B","Documenter le réseau Wi-Fi","Remplacer le disque du serveur de fichiers","Former le personnel à l'email","Configurer le pare-feu","Tester la restauration des sauvegardes","Inventorier le matériel","Supprimer les anciens comptes"];
+b.taches.insertMany(titres.map((t, i) => ({ titre: t, fait: i < 6, creeLe: new Date(Date.UTC(2026, 9, 5 + i, 14, 0, 0)) })));
+print("taches:", b.taches.countDocuments());
