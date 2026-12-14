@@ -1,21 +1,126 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+/* =====================================================================
+   TASKFLOW - FEUILLE DE STYLE PRINCIPALE
+   Thèmes sombre / clair via data-theme sur <html>. Police : Times New Roman
+   ===================================================================== */
 
+/* ---------- 1. THÈME SOMBRE (par défaut) ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --fond-page: #07070b;
+  --degrade-page:
+    radial-gradient(circle at 18% 15%, rgba(124, 58, 237, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(139, 92, 246, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 45% 95%, rgba(109, 40, 217, 0.3) 0%, transparent 55%);
+  --fond-entete: rgba(12, 12, 18, 0.92);
+  --fond-carte: linear-gradient(155deg, rgba(40, 33, 68, 0.9) 0%, rgba(20, 20, 32, 0.95) 100%);
+  --fond-carte-survol: linear-gradient(155deg, rgba(64, 46, 112, 0.9) 0%, rgba(24, 22, 40, 0.95) 100%);
+  --fond-colonne: rgba(18, 18, 28, 0.85);
+  --fond-ticket: linear-gradient(155deg, rgba(40, 33, 68, 0.85) 0%, rgba(22, 22, 34, 0.95) 100%);
+  --fond-champ: rgba(8, 8, 12, 0.9);
+  --fond-modal: #14141d;
+  --fond-voile: rgba(4, 4, 8, 0.78);
+  --fond-ligne: rgba(24, 24, 36, 0.9);
+  --fond-survol: rgba(255, 255, 255, 0.08);
+  --fond-th: rgba(124, 58, 237, 0.3);
+  --fond-ligne-paire: rgba(255, 255, 255, 0.05);
+  --fond-barre: rgba(255, 255, 255, 0.12);
+
+  --texte: #ffffff;
+  --texte-doux: #f1f1f7;
+  --texte-discret: #d1d5db;
+
+  --bordure: rgba(255, 255, 255, 0.2);
+  --bordure-douce: rgba(255, 255, 255, 0.12);
+  --ombre-carte: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --ombre-modal: 0 24px 50px rgba(0, 0, 0, 0.6);
+
+  --accent: #c4b5fd;
+  --accent-survol: #ddd6fe;
+  --accent-fort: #a78bfa;
+  --accent-label: #ddd6fe;
+  --accent-fond: rgba(196, 181, 253, 0.18);
+  --accent-bordure: rgba(196, 181, 253, 0.35);
+  --texte-bouton: #0d0d14;
+  --lien: #ddd6fe;
+  --lien-survol: #ffffff;
+
+  --danger: #ff9b9b;
+  --danger-fond: rgba(239, 68, 68, 0.16);
+  --danger-bordure: rgba(239, 68, 68, 0.5);
+  --succes: #86efac;
+  --succes-fond: rgba(34, 197, 94, 0.14);
+  --succes-bordure: rgba(34, 197, 94, 0.5);
+}
+
+/* ---------- 2. THÈME CLAIR ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --fond-page: #f3f4fa;
+  --degrade-page:
+    radial-gradient(circle at 15% 10%, rgba(167, 139, 250, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(196, 181, 253, 0.28) 0%, transparent 50%);
+  --fond-entete: rgba(255, 255, 255, 0.96);
+  --fond-carte: #ffffff;
+  --fond-carte-survol: #faf9ff;
+  --fond-colonne: rgba(255, 255, 255, 0.75);
+  --fond-ticket: #ffffff;
+  --fond-champ: #ffffff;
+  --fond-modal: #ffffff;
+  --fond-voile: rgba(30, 27, 75, 0.38);
+  --fond-ligne: #ffffff;
+  --fond-survol: rgba(124, 58, 237, 0.08);
+  --fond-th: #ede9fe;
+  --fond-ligne-paire: #f8f7ff;
+  --fond-barre: rgba(0, 0, 0, 0.1);
+
+  --texte: #000000;
+  --texte-doux: #0a0a0a;
+  --texte-discret: #374151;
+
+  --bordure: rgba(0, 0, 0, 0.28);
+  --bordure-douce: rgba(0, 0, 0, 0.14);
+  --ombre-carte: 0 8px 24px rgba(60, 50, 120, 0.1);
+  --ombre-modal: 0 24px 50px rgba(30, 27, 75, 0.22);
+
+  --accent: #7c3aed;
+  --accent-survol: #6d28d9;
+  --accent-fort: #7c3aed;
+  --accent-label: #5b21b6;
+  --accent-fond: rgba(124, 58, 237, 0.12);
+  --accent-bordure: rgba(124, 58, 237, 0.35);
+  --texte-bouton: #ffffff;
+  --lien: #3b0764;
+  --lien-survol: #000000;
+
+  --danger: #b91c1c;
+  --danger-fond: #fef3f2;
+  --danger-bordure: #fca5a5;
+  --succes: #15803d;
+  --succes-fond: #ecfdf3;
+  --succes-bordure: #86efac;
+}
+
+/* ---------- 3. BASE ---------- */
 * {
   box-sizing: border-box;
 }
 
+html, body, button, input, textarea, select, table, th, td,
+h1, h2, h3, h4, p, span, li, label, a, div {
+  font-family: "Times New Roman", Times, serif;
+}
+
 body {
   margin: 0;
-  font-family: "Poppins", Arial, sans-serif;
-  background-color: #07070b;
-  /* Hazavana volomparasy malefaka (ambient glow) tahaka ny amin'ny sary */
-  background-image: 
-    radial-gradient(circle at 18% 15%, rgba(124, 58, 237, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 82% 75%, rgba(139, 92, 246, 0.25) 0%, transparent 50%),
-    radial-gradient(circle at 45% 95%, rgba(109, 40, 217, 0.30) 0%, transparent 55%);
-  background-attachment: fixed;
-  color: #f4f4f8;
   min-height: 100vh;
+  font-size: 17px;
+  background-color: var(--fond-page);
+  background-image: var(--degrade-page);
+  background-attachment: fixed;
+  color: var(--texte);
 }
 
 .centre {
@@ -23,7 +128,7 @@ body {
   margin-top: 40px;
 }
 
-/* ================= AUTHENTIFICATION ================= */
+/* ---------- 4. AUTHENTIFICATION ---------- */
 .auth-fond {
   position: relative;
   min-height: 100vh;
@@ -32,11 +137,9 @@ body {
   justify-content: center;
   padding: 24px;
   overflow: hidden;
-  background-color: #07070b;
-  background-image: 
-    radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.22) 0%, transparent 50%);
-  color: #fff;
+  background-color: var(--fond-page);
+  background-image: var(--degrade-page);
+  color: var(--texte);
 }
 
 .auth-cercle {
@@ -57,49 +160,52 @@ body {
   width: 100%;
   max-width: 420px;
   padding: 36px 28px;
-  background: rgba(18, 18, 26, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--fond-modal);
+  border: 1px solid var(--bordure);
   border-radius: 24px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--ombre-modal);
 }
 
 .auth-titre {
   margin: 0;
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--texte);
 }
 
 .auth-sous {
   margin: 8px 0 28px;
-  font-size: 13px;
-  color: #9a9aa8;
+  font-size: 16px;
+  color: var(--texte-discret);
 }
 
-.auth-sous a {
-  color: #c4b5fd;
-  font-weight: 600;
+.auth-sous a,
+.oublie,
+.retour,
+.lien-reinitialisation {
+  color: var(--lien);
+  font-weight: 700;
   text-decoration: none;
 }
 
-.auth-sous a:hover {
+.auth-sous a:hover,
+.oublie:hover,
+.retour:hover {
   text-decoration: underline;
 }
 
 .champ {
   position: relative;
   margin-top: 16px;
-  background: rgba(12, 12, 18, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--fond-champ);
+  border: 1px solid var(--bordure);
   border-radius: 16px;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .champ:focus-within {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.18);
+  border-color: var(--accent-fort);
+  box-shadow: 0 0 0 3px var(--accent-fond);
 }
 
 .champ input {
@@ -109,32 +215,31 @@ body {
   border: none;
   border-radius: 16px;
   background: transparent;
-  color: #fff;
-  font-family: inherit;
-  font-size: 15px;
+  color: var(--texte);
+  font-size: 17px;
   outline: none;
 }
 
 .champ input:-webkit-autofill {
-  -webkit-text-fill-color: #fff;
+  -webkit-text-fill-color: var(--texte);
   transition: background-color 9999s ease-in-out 0s;
 }
 
 .champ label {
   position: absolute;
   left: 18px;
-  top: 18px;
-  color: #8b8b99;
-  font-size: 14px;
+  top: 17px;
+  color: var(--texte-discret);
+  font-size: 16px;
   pointer-events: none;
   transition: all 0.18s;
 }
 
 .champ input:focus + label,
 .champ input:not(:placeholder-shown) + label {
-  top: 8px;
-  font-size: 11px;
-  color: #c4b5fd;
+  top: 7px;
+  font-size: 12px;
+  color: var(--accent-label);
 }
 
 .oeil {
@@ -144,13 +249,13 @@ body {
   padding: 0;
   border: none;
   background: transparent;
-  color: #8b8b99;
+  color: var(--texte-discret);
   line-height: 0;
   cursor: pointer;
 }
 
 .oeil:hover {
-  color: #fff;
+  color: var(--texte);
 }
 
 .ligne-champs {
@@ -163,15 +268,7 @@ body {
   display: block;
   margin-top: 14px;
   text-align: right;
-  color: #c4b5fd;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
-  text-decoration: none;
-}
-
-.oublie:hover {
-  text-decoration: underline;
+  font-size: 14px;
 }
 
 .actions {
@@ -180,7 +277,7 @@ body {
   margin-top: 30px;
 }
 
-/* Bouton Lavender tahaka ny "Start Now" / "Start New Challenge" amin'ny sary */
+/* ---------- 5. BOUTONS ---------- */
 .bouton-principal,
 .btn {
   display: inline-flex;
@@ -190,21 +287,18 @@ body {
   padding: 11px 22px;
   border: none;
   border-radius: 12px;
-  background: #c4b5fd;
-  color: #0d0d14;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  background: var(--accent);
+  color: var(--texte-bouton);
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(196, 181, 253, 0.25);
   transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
 }
 
 .bouton-principal:hover,
 .btn:hover {
-  background: #ddd6fe;
+  background: var(--accent-survol);
   transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(196, 181, 253, 0.38);
 }
 
 .bouton-principal:disabled,
@@ -215,88 +309,83 @@ body {
 }
 
 .btn-secondaire {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #e4e4ec;
-  box-shadow: none;
+  background: var(--fond-survol);
+  border: 1px solid var(--bordure);
+  color: var(--texte);
 }
 
 .btn-secondaire:hover {
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: none;
+  background: var(--accent-fond);
 }
 
 .btn-danger {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #fca5a5;
-  box-shadow: none;
+  background: var(--danger-fond);
+  border: 1px solid var(--danger-bordure);
+  color: var(--danger);
 }
 
 .btn-danger:hover {
-  background: rgba(239, 68, 68, 0.28);
-  box-shadow: none;
+  background: var(--danger-bordure);
 }
 
 .btn-petit {
   padding: 6px 12px;
-  font-size: 12px;
+  font-size: 14px;
   border-radius: 9px;
 }
 
 .erreur {
   margin: 0 0 12px;
   padding: 10px 14px;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: var(--danger-fond);
+  border: 1px solid var(--danger-bordure);
   border-radius: 12px;
-  color: #fca5a5;
-  font-size: 13px;
+  color: var(--danger);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .succes {
   margin: 0 0 12px;
   padding: 10px 14px;
-  background: rgba(34, 197, 94, 0.12);
-  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: var(--succes-fond);
+  border: 1px solid var(--succes-bordure);
   border-radius: 12px;
-  color: #86efac;
-  font-size: 13px;
+  color: var(--succes);
+  font-size: 15px;
+  font-weight: 700;
 }
 
-/* ================= APPLICATION / DASHBOARD ================= */
+/* ---------- 6. EN-TÊTE ET MISE EN PAGE ---------- */
 .app-fond {
   min-height: 100vh;
-  background-color: #07070b;
-  background-image: 
-    radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.20) 0%, transparent 45%),
-    radial-gradient(circle at 85% 70%, rgba(139, 92, 246, 0.22) 0%, transparent 50%),
-    radial-gradient(circle at 40% 95%, rgba(109, 40, 217, 0.25) 0%, transparent 55%);
+  background-color: var(--fond-page);
+  background-image: var(--degrade-page);
   background-attachment: fixed;
-  color: #f4f4f8;
+  color: var(--texte);
 }
 
 .entete {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 14px 28px;
-  background: rgba(12, 12, 18, 0.75);
+  background: var(--fond-entete);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  position: sticky;
-  top: 0;
-  z-index: 30;
+  border-bottom: 1px solid var(--bordure);
 }
 
 .entete-logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 600;
+  color: var(--texte);
+  font-size: 22px;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -320,23 +409,23 @@ body {
 
 .entete-nav a {
   padding: 7px 14px;
+  border: 1px solid transparent;
   border-radius: 10px;
-  color: #9a9aa8;
+  color: var(--texte-doux);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 17px;
   transition: all 0.15s;
 }
 
 .entete-nav a:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--fond-survol);
 }
 
 .entete-nav a.active {
-  background: rgba(196, 181, 253, 0.14);
-  border: 1px solid rgba(196, 181, 253, 0.22);
-  color: #fff;
-  font-weight: 500;
+  background: var(--accent-fond);
+  border-color: var(--accent-bordure);
+  color: var(--texte);
+  font-weight: 700;
 }
 
 .entete-recherche {
@@ -345,20 +434,23 @@ body {
 }
 
 .entete-recherche input {
-  padding: 8px 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 12px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 13px;
   min-width: 220px;
+  padding: 8px 14px;
+  background: var(--fond-champ);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  color: var(--texte);
+  font-size: 15px;
   outline: none;
   transition: border-color 0.2s;
 }
 
+.entete-recherche input::placeholder {
+  color: var(--texte-discret);
+}
+
 .entete-recherche input:focus {
-  border-color: #a78bfa;
+  border-color: var(--accent-fort);
 }
 
 .entete-droite {
@@ -368,13 +460,46 @@ body {
 }
 
 .entete-nom {
-  color: #d4d4e0;
-  font-size: 14px;
+  color: var(--texte);
+  font-size: 17px;
+  font-weight: 700;
   text-decoration: none;
 }
 
 .entete-nom:hover {
-  color: #fff;
+  text-decoration: underline;
+}
+
+/* Bouton de bascule du thème (dans l'en-tête) */
+#bascule-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  margin-left: 12px;
+  padding: 0;
+  background: var(--fond-survol);
+  border: 1px solid var(--bordure);
+  border-radius: 50%;
+  color: var(--texte);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+#bascule-theme:hover {
+  background: var(--accent-fond);
+  transform: translateY(-2px);
+}
+
+#bascule-theme.bascule-flottant {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  margin: 0;
+  background: var(--fond-modal);
 }
 
 .contenu {
@@ -403,21 +528,22 @@ body {
 .contenu-tete h1,
 .titre-page {
   margin: 0;
-  font-size: 26px;
-  font-weight: 600;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--texte);
 }
 
 .vide {
   padding: 40px 0;
   text-align: center;
-  color: #8b8b99;
+  color: var(--texte-discret);
 }
 
-/* ================= CARDS GLASSMORPHISM & GRADIENT ================= */
+/* ---------- 7. CARTES ---------- */
 .grille-projets {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -428,12 +554,10 @@ body {
 .bloc,
 .carte-profil,
 .ticket-detail {
-  background: linear-gradient(155deg, rgba(32, 26, 52, 0.55) 0%, rgba(16, 16, 24, 0.85) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
   border-radius: 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--ombre-carte);
 }
 
 .carte-projet {
@@ -446,8 +570,8 @@ body {
 }
 
 .carte-projet:hover {
-  border-color: rgba(196, 181, 253, 0.45);
-  background: linear-gradient(155deg, rgba(64, 46, 112, 0.55) 0%, rgba(20, 18, 32, 0.9) 100%);
+  border-color: var(--accent-fort);
+  background: var(--fond-carte-survol);
   transform: translateY(-2px);
 }
 
@@ -460,16 +584,16 @@ body {
 
 .carte-haut h3 {
   margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--texte);
 }
 
 .carte-description {
   flex: 1;
   margin: 0;
-  color: #9e9eb0;
-  font-size: 13px;
+  color: var(--texte-discret);
+  font-size: 16px;
   line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -483,7 +607,7 @@ body {
   align-items: center;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--bordure-douce);
 }
 
 .carte-actions {
@@ -491,40 +615,89 @@ body {
   gap: 6px;
 }
 
-/* Badges */
+/* ---------- 8. BADGES ET STATUTS ---------- */
 .badge {
   display: inline-block;
   padding: 4px 11px;
   border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .badge-role {
-  background: rgba(196, 181, 253, 0.16);
-  color: #c4b5fd;
-  border: 1px solid rgba(196, 181, 253, 0.25);
+  background: var(--accent-fond);
+  color: var(--accent-label);
+  border: 1px solid var(--accent-bordure);
 }
 
 .statut-Actif {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.4);
 }
 
 .statut-Inactif {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.25);
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.4);
 }
 
-.statut-Archivé {
-  background: rgba(148, 163, 184, 0.15);
-  color: #cbd5e1;
+.statut-Archivé,
+.statut-À-faire {
+  background: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
 }
 
-/* ================= MODALS ================= */
+.statut-En-cours {
+  background: rgba(59, 130, 246, 0.22);
+  color: #bfdbfe;
+}
+
+.statut-En-validation {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+}
+
+.statut-Terminé {
+  background: rgba(34, 197, 94, 0.2);
+  color: #bbf7d0;
+}
+
+[data-theme="light"] .statut-Actif {
+  background: #ecfdf3;
+  border-color: #86efac;
+  color: #166534;
+}
+
+[data-theme="light"] .statut-Inactif {
+  background: #fffaeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+[data-theme="light"] .statut-Archivé,
+[data-theme="light"] .statut-À-faire {
+  background: #f2f4f7;
+  color: #1f2937;
+}
+
+[data-theme="light"] .statut-En-cours {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+[data-theme="light"] .statut-En-validation {
+  background: #fffaeb;
+  color: #92400e;
+}
+
+[data-theme="light"] .statut-Terminé {
+  background: #ecfdf3;
+  color: #166534;
+}
+
+/* ---------- 9. MODALES ---------- */
 .modal-fond {
   position: fixed;
   inset: 0;
@@ -533,7 +706,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(4, 4, 8, 0.78);
+  background: var(--fond-voile);
   backdrop-filter: blur(8px);
 }
 
@@ -541,10 +714,10 @@ body {
   width: 100%;
   max-width: 460px;
   padding: 26px;
-  background: #12121a;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--fond-modal);
+  border: 1px solid var(--bordure);
   border-radius: 22px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--ombre-modal);
 }
 
 .modal-large {
@@ -553,15 +726,17 @@ body {
 
 .modal h2 {
   margin: 0 0 16px;
-  font-size: 20px;
+  font-size: 24px;
+  color: var(--texte);
 }
 
 .modal label,
 .carte-profil label {
   display: block;
   margin: 14px 0 6px;
-  color: #9a9aa8;
-  font-size: 12px;
+  color: var(--texte-doux);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .modal input,
@@ -570,12 +745,11 @@ body {
 .carte-profil input {
   width: 100%;
   padding: 11px 14px;
-  background: rgba(8, 8, 12, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--fond-champ);
+  border: 1px solid var(--bordure);
   border-radius: 12px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 14px;
+  color: var(--texte);
+  font-size: 16px;
   outline: none;
 }
 
@@ -583,7 +757,7 @@ body {
 .modal textarea:focus,
 .modal select:focus,
 .carte-profil input:focus {
-  border-color: #a78bfa;
+  border-color: var(--accent-fort);
 }
 
 .modal textarea {
@@ -597,25 +771,18 @@ body {
   margin-top: 22px;
 }
 
-/* ================= KANBAN / TABLEAU ================= */
+/* ---------- 10. KANBAN (colonnes de tickets) ---------- */
 .retour {
   display: inline-block;
   margin-bottom: 16px;
-  color: #c4b5fd;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.retour:hover {
-  text-decoration: underline;
+  font-size: 16px;
 }
 
 .projet-description {
   margin: 8px 0 0;
   max-width: 600px;
-  color: #9a9aa8;
-  font-size: 14px;
+  color: var(--texte-discret);
+  font-size: 16px;
 }
 
 .groupe-boutons {
@@ -637,9 +804,8 @@ body {
   gap: 12px;
   min-height: 220px;
   padding: 16px;
-  background: rgba(14, 14, 21, 0.72);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--fond-colonne);
+  border: 1px solid var(--bordure);
   border-radius: 20px;
 }
 
@@ -651,27 +817,27 @@ body {
 
 .colonne-tete h3 {
   margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: #e4e4ec;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--texte);
 }
 
 .compteur {
   min-width: 24px;
   padding: 2px 9px;
   text-align: center;
-  background: rgba(196, 181, 253, 0.16);
+  background: var(--accent-fond);
   border-radius: 999px;
-  color: #c4b5fd;
-  font-size: 12px;
-  font-weight: 600;
+  color: var(--accent-label);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .colonne-vide {
   margin: 12px 0;
   text-align: center;
-  color: #6b6b7b;
-  font-size: 12px;
+  color: var(--texte-discret);
+  font-size: 15px;
 }
 
 .ticket {
@@ -679,30 +845,30 @@ body {
   flex-direction: column;
   gap: 10px;
   padding: 15px;
-  background: linear-gradient(155deg, rgba(34, 28, 56, 0.5) 0%, rgba(18, 18, 26, 0.9) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--fond-ticket);
+  border: 1px solid var(--bordure);
   border-radius: 16px;
   cursor: pointer;
   transition: border-color 0.2s, transform 0.15s;
 }
 
 .ticket:hover {
-  border-color: rgba(196, 181, 253, 0.45);
+  border-color: var(--accent-fort);
   transform: translateY(-2px);
 }
 
 .ticket h4 {
   margin: 0;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   line-height: 1.4;
-  color: #fff;
+  color: var(--texte);
 }
 
 .ticket-date {
   margin: 0;
-  color: #8b8b99;
-  font-size: 12px;
+  color: var(--texte-discret);
+  font-size: 15px;
 }
 
 .ticket-assignes {
@@ -720,25 +886,24 @@ body {
   height: 28px;
   background: linear-gradient(135deg, #a78bfa, #6d28d9);
   border-radius: 50%;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
 .non-assigne {
-  color: #6b6b7b;
-  font-size: 12px;
+  color: var(--texte-discret);
+  font-size: 15px;
 }
 
 .select-statut {
   padding: 6px 10px;
-  background: rgba(10, 10, 15, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--fond-champ);
+  border: 1px solid var(--bordure);
   border-radius: 10px;
-  color: #e4e4ec;
-  font-family: inherit;
-  font-size: 12px;
+  color: var(--texte);
+  font-size: 15px;
   outline: none;
 }
 
@@ -747,7 +912,7 @@ body {
   gap: 6px;
 }
 
-/* ================= MEMBRES & PROFIL & DETAILS ================= */
+/* ---------- 11. MEMBRES, PROFIL, DÉTAIL TICKET ---------- */
 .liste-membres {
   display: flex;
   flex-direction: column;
@@ -755,8 +920,8 @@ body {
   max-height: 150px;
   padding: 10px 12px;
   overflow-y: auto;
-  background: rgba(8, 8, 12, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--fond-champ);
+  border: 1px solid var(--bordure);
   border-radius: 12px;
 }
 
@@ -765,8 +930,9 @@ body {
   align-items: center;
   gap: 10px;
   margin: 0;
-  color: #d8d8e4;
-  font-size: 14px;
+  color: var(--texte);
+  font-size: 16px;
+  font-weight: 400;
   cursor: pointer;
 }
 
@@ -780,17 +946,17 @@ body {
   align-items: center;
   gap: 10px;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--bordure-douce);
 }
 
 .ligne-membre strong {
   display: block;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .email-membre {
-  color: #8b8b99;
-  font-size: 12px;
+  color: var(--texte-discret);
+  font-size: 15px;
 }
 
 .ligne-membre-droite {
@@ -825,14 +991,15 @@ body {
 
 .ticket-detail-tete h1 {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--texte);
 }
 
 .ticket-detail-description {
   margin: 14px 0 22px;
-  color: #b4b4c2;
-  font-size: 15px;
+  color: var(--texte-doux);
+  font-size: 18px;
   line-height: 1.6;
   white-space: pre-wrap;
 }
@@ -842,19 +1009,20 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 18px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--bordure);
 }
 
 .info {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .info-label {
-  color: #8b8b99;
-  font-size: 12px;
+  color: var(--texte-discret);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .info .ticket-assignes {
@@ -868,15 +1036,16 @@ body {
   gap: 8px;
 }
 
-/* ================= COMMENTAIRES ================= */
+/* ---------- 12. COMMENTAIRES ---------- */
 .commentaires {
   margin-top: 28px;
 }
 
 .commentaires h2 {
   margin: 0 0 16px;
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--texte);
 }
 
 .form-commentaire {
@@ -890,18 +1059,17 @@ body {
 .commentaires textarea {
   width: 100%;
   padding: 12px 14px;
-  background: rgba(14, 14, 21, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--fond-champ);
+  border: 1px solid var(--bordure);
   border-radius: 14px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 14px;
+  color: var(--texte);
+  font-size: 16px;
   outline: none;
   resize: vertical;
 }
 
 .commentaires textarea:focus {
-  border-color: #a78bfa;
+  border-color: var(--accent-fort);
 }
 
 .commentaire {
@@ -909,8 +1077,8 @@ body {
   gap: 12px;
   padding: 16px;
   margin-bottom: 12px;
-  background: rgba(16, 16, 24, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--fond-ligne);
+  border: 1px solid var(--bordure);
   border-radius: 16px;
 }
 
@@ -918,7 +1086,7 @@ body {
   flex-shrink: 0;
   width: 38px;
   height: 38px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .commentaire-corps {
@@ -934,14 +1102,14 @@ body {
 }
 
 .commentaire-date {
-  color: #8b8b99;
-  font-size: 12px;
+  color: var(--texte-discret);
+  font-size: 15px;
 }
 
 .commentaire-texte {
   margin: 6px 0 10px;
-  color: #d0d0dc;
-  font-size: 14px;
+  color: var(--texte-doux);
+  font-size: 17px;
   line-height: 1.55;
   white-space: pre-wrap;
   word-break: break-word;
@@ -953,22 +1121,17 @@ body {
   margin-top: 8px;
 }
 
-/* ================= TABLEAUX, BLOCS & AVANCEMENT (DARK THEME) ================= */
-.lien-reinitialisation {
-  word-break: break-all;
-  font-size: 13px;
-  color: #c4b5fd;
-}
-
+/* ---------- 13. TABLEAU DE BORD ---------- */
 .bloc {
-  padding: 18px 22px;
-  margin-bottom: 18px;
+  padding: 22px 26px;
+  margin-bottom: 20px;
 }
 
 .bloc h2 {
-  font-size: 16px;
-  margin: 0 0 14px;
-  color: #fff;
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--texte);
 }
 
 .defilement {
@@ -978,46 +1141,84 @@ body {
 .tableau-simple {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
 }
 
 .tableau-simple th {
+  padding: 12px 14px;
   text-align: left;
-  padding: 10px 12px;
-  color: #8b8b99;
-  font-weight: 500;
-  font-size: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--fond-th);
+  color: var(--texte);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid var(--bordure);
 }
 
 .tableau-simple td {
+  padding: 14px;
   text-align: left;
-  padding: 12px;
-  color: #e4e4ec;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--texte);
+  font-size: 18px;
+  border-bottom: 1px solid var(--bordure-douce);
 }
 
-.tableau-simple tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+.tableau-simple tbody tr:nth-child(even) td {
+  background: var(--fond-ligne-paire);
+}
+
+.tableau-simple tbody tr:hover td {
+  background: var(--fond-survol);
+}
+
+.bloc a,
+.tableau-simple a,
+.liste-simple a,
+.liste-retard a,
+.avancement a {
+  color: var(--lien);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bloc a:visited,
+.tableau-simple a:visited,
+.liste-simple a:visited,
+.liste-retard a:visited,
+.avancement a:visited {
+  color: var(--lien);
+}
+
+.bloc a:hover,
+.tableau-simple a:hover,
+.liste-simple a:hover,
+.liste-retard a:hover,
+.avancement a:hover {
+  color: var(--lien-survol);
+  text-decoration: underline;
 }
 
 .liste-retard,
 .liste-simple {
   margin: 0;
-  padding-left: 20px;
+  padding-left: 22px;
   line-height: 1.9;
 }
 
 .liste-retard li,
+.liste-simple li {
+  color: var(--texte-doux);
+  font-size: 18px;
+}
+
 .date-retard {
-  color: #fca5a5;
-  font-size: 13px;
+  color: var(--danger);
+  font-weight: 700;
 }
 
 .ligne-info {
-  color: #8b8b99;
-  font-size: 13px;
   margin: 2px 0 0;
+  color: var(--texte-discret);
+  font-size: 16px;
 }
 
 .liste-lignes {
@@ -1029,20 +1230,20 @@ body {
 .ligne-ticket {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
   align-items: center;
-  background: rgba(18, 18, 27, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 14px;
+  gap: 16px;
   padding: 14px 18px;
-  color: #f4f4f8;
+  background: var(--fond-ligne);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  color: var(--texte);
   text-decoration: none;
   transition: border-color 0.2s, background 0.2s;
 }
 
 .ligne-ticket:hover {
-  border-color: rgba(196, 181, 253, 0.4);
-  background: rgba(28, 25, 44, 0.85);
+  border-color: var(--accent-fort);
+  background: var(--fond-carte-survol);
 }
 
 .ligne-droite {
@@ -1060,17 +1261,18 @@ body {
 .avancement-tete {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
   margin-bottom: 6px;
-  color: #d4d4e0;
+  color: var(--texte);
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .barre {
-  height: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  overflow: hidden;
+  height: 12px;
   margin-bottom: 16px;
+  overflow: hidden;
+  background: var(--fond-barre);
+  border-radius: 999px;
 }
 
 .barre-remplie {
@@ -1087,34 +1289,38 @@ body {
 }
 
 .resume-projet span {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
   padding: 7px 14px;
-  font-size: 13px;
-  color: #d4d4e0;
+  background: var(--fond-survol);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  color: var(--texte);
+  font-size: 16px;
 }
 
 .resume-projet .alerte {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
+  background: var(--danger-fond);
+  border-color: var(--danger-bordure);
+  color: var(--danger);
+  font-weight: 700;
 }
 
-/* ================= RESPONSIVE ================= */
+/* ---------- 14. RESPONSIVE ---------- */
 @media (max-width: 900px) {
   .tableau {
     grid-template-columns: repeat(4, 260px);
   }
+
   .entete {
     flex-wrap: wrap;
     gap: 12px;
   }
+
   .entete-recherche {
     order: 3;
     margin: 0;
     width: 100%;
   }
+
   .entete-recherche input {
     width: 100%;
   }
@@ -1124,8 +1330,14 @@ body {
   .auth-titre {
     font-size: 28px;
   }
+
   .ligne-champs {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .tableau-simple td,
+  .liste-retard li {
+    font-size: 16px;
   }
 }
