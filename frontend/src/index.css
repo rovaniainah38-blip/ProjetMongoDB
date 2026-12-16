@@ -1,25 +1,19 @@
-/* =====================================================================
-   TASKFLOW - FEUILLE DE STYLE PRINCIPALE
-   Thèmes sombre / clair via data-theme sur <html>. Police : Times New Roman
-   ===================================================================== */
-
-/* ---------- 1. THÈME SOMBRE (par défaut) ---------- */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --fond-page: #07070b;
+  --fond-page: #0b091c;
   --degrade-page:
-    radial-gradient(circle at 18% 15%, rgba(124, 58, 237, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 82% 75%, rgba(139, 92, 246, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 18% 15%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(139, 92, 246, 0.26) 0%, transparent 50%),
     radial-gradient(circle at 45% 95%, rgba(109, 40, 217, 0.3) 0%, transparent 55%);
-  --fond-entete: rgba(12, 12, 18, 0.92);
+  --fond-entete: rgba(15, 12, 34, 0.92);
   --fond-carte: linear-gradient(155deg, rgba(40, 33, 68, 0.9) 0%, rgba(20, 20, 32, 0.95) 100%);
   --fond-carte-survol: linear-gradient(155deg, rgba(64, 46, 112, 0.9) 0%, rgba(24, 22, 40, 0.95) 100%);
   --fond-colonne: rgba(18, 18, 28, 0.85);
   --fond-ticket: linear-gradient(155deg, rgba(40, 33, 68, 0.85) 0%, rgba(22, 22, 34, 0.95) 100%);
-  --fond-champ: rgba(8, 8, 12, 0.9);
-  --fond-modal: #14141d;
+  --fond-champ: #181336;
+  --fond-modal: #14102b;
   --fond-voile: rgba(4, 4, 8, 0.78);
   --fond-ligne: rgba(24, 24, 36, 0.9);
   --fond-survol: rgba(255, 255, 255, 0.08);
@@ -31,7 +25,7 @@
   --texte-doux: #f1f1f7;
   --texte-discret: #d1d5db;
 
-  --bordure: rgba(255, 255, 255, 0.2);
+  --bordure: rgba(196, 181, 253, 0.24);
   --bordure-douce: rgba(255, 255, 255, 0.12);
   --ombre-carte: 0 12px 32px rgba(0, 0, 0, 0.4);
   --ombre-modal: 0 24px 50px rgba(0, 0, 0, 0.6);
@@ -42,7 +36,7 @@
   --accent-label: #ddd6fe;
   --accent-fond: rgba(196, 181, 253, 0.18);
   --accent-bordure: rgba(196, 181, 253, 0.35);
-  --texte-bouton: #0d0d14;
+  --texte-bouton: #120d2b;
   --lien: #ddd6fe;
   --lien-survol: #ffffff;
 
@@ -52,13 +46,34 @@
   --succes: #86efac;
   --succes-fond: rgba(34, 197, 94, 0.14);
   --succes-bordure: rgba(34, 197, 94, 0.5);
+
+  /* Variables SVG & Login (Mode Sombre - Violet profond) */
+  --svg-ciel-1: #0c0924;
+  --svg-ciel-2: #28175c;
+  --svg-ciel-3: #6d47bf;
+  --svg-lac-1: #3b267a;
+  --svg-lac-2: #1c123d;
+  --svg-lac-3: #0d0a22;
+  --svg-mont1-1: #7357c2;
+  --svg-mont1-2: #31216b;
+  --svg-mont2-1: #432e8f;
+  --svg-mont2-2: #20144f;
+  --svg-mont3-1: #231754;
+  --svg-mont3-2: #100b30;
+
+  --login-form-bg:
+    radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.18) 0%, transparent 50%),
+    linear-gradient(165deg, #14102e 0%, #0d0a22 100%);
+  --login-input-bg: rgba(139, 92, 246, 0.09);
+  --login-input-border: rgba(196, 181, 253, 0.28);
+  --login-visuel-border: rgba(196, 181, 253, 0.15);
 }
 
 /* ---------- 2. THÈME CLAIR ---------- */
 [data-theme="light"] {
   color-scheme: light;
 
-  --fond-page: #f3f4fa;
+  --fond-page: #f5f3ff;
   --degrade-page:
     radial-gradient(circle at 15% 10%, rgba(167, 139, 250, 0.2) 0%, transparent 45%),
     radial-gradient(circle at 85% 80%, rgba(196, 181, 253, 0.28) 0%, transparent 50%);
@@ -76,12 +91,12 @@
   --fond-ligne-paire: #f8f7ff;
   --fond-barre: rgba(0, 0, 0, 0.1);
 
-  --texte: #000000;
-  --texte-doux: #0a0a0a;
-  --texte-discret: #374151;
+  --texte: #1e1b4b;
+  --texte-doux: #2e1065;
+  --texte-discret: #4b5563;
 
-  --bordure: rgba(0, 0, 0, 0.28);
-  --bordure-douce: rgba(0, 0, 0, 0.14);
+  --bordure: rgba(109, 40, 217, 0.22);
+  --bordure-douce: rgba(109, 40, 217, 0.12);
   --ombre-carte: 0 8px 24px rgba(60, 50, 120, 0.1);
   --ombre-modal: 0 24px 50px rgba(30, 27, 75, 0.22);
 
@@ -92,8 +107,8 @@
   --accent-fond: rgba(124, 58, 237, 0.12);
   --accent-bordure: rgba(124, 58, 237, 0.35);
   --texte-bouton: #ffffff;
-  --lien: #3b0764;
-  --lien-survol: #000000;
+  --lien: #5b21b6;
+  --lien-survol: #3b0764;
 
   --danger: #b91c1c;
   --danger-fond: #fef3f2;
@@ -101,6 +116,27 @@
   --succes: #15803d;
   --succes-fond: #ecfdf3;
   --succes-bordure: #86efac;
+
+  /* Variables SVG & Login (Mode Clair - Violet pastel clair & lisible) */
+  --svg-ciel-1: #ede9fe;
+  --svg-ciel-2: #f5f3ff;
+  --svg-ciel-3: #ffffff;
+  --svg-lac-1: #ddd6fe;
+  --svg-lac-2: #ede9fe;
+  --svg-lac-3: #f5f3ff;
+  --svg-mont1-1: #c4b5fd;
+  --svg-mont1-2: #a78bfa;
+  --svg-mont2-1: #a78bfa;
+  --svg-mont2-2: #8b5cf6;
+  --svg-mont3-1: #8b5cf6;
+  --svg-mont3-2: #7c3aed;
+
+  --login-form-bg:
+    radial-gradient(circle at 85% 15%, rgba(167, 139, 250, 0.16) 0%, transparent 50%),
+    linear-gradient(165deg, #ffffff 0%, #f5f3ff 100%);
+  --login-input-bg: #ffffff;
+  --login-input-border: rgba(124, 58, 237, 0.28);
+  --login-visuel-border: rgba(124, 58, 237, 0.15);
 }
 
 /* ---------- 3. BASE ---------- */
@@ -128,7 +164,7 @@ body {
   margin-top: 40px;
 }
 
-/* ---------- 4. AUTHENTIFICATION ---------- */
+/* ---------- 4. AUTHENTIFICATION (Autres pages) ---------- */
 .auth-fond {
   position: relative;
   min-height: 100vh;
@@ -470,7 +506,7 @@ body {
   text-decoration: underline;
 }
 
-/* Bouton de bascule du thème (dans l'en-tête) */
+/* Bouton de bascule du thème */
 #bascule-theme {
   display: inline-flex;
   align-items: center;
@@ -500,6 +536,7 @@ body {
   z-index: 100;
   margin: 0;
   background: var(--fond-modal);
+  box-shadow: var(--ombre-carte);
 }
 
 .contenu {
@@ -1304,7 +1341,331 @@ body {
   font-weight: 700;
 }
 
-/* ---------- 14. RESPONSIVE ---------- */
+/* ---------- 14. PAGE DE CONNEXION (Harmonie Violet Sombre & Clair) ---------- */
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--fond-page);
+  color: var(--texte);
+}
+
+.login-visuel {
+  position: relative;
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 48px 56px;
+  overflow: hidden;
+  border-right: 1px solid var(--login-visuel-border);
+}
+
+.login-visuel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(13, 10, 34, 0.2) 0%,
+    rgba(13, 10, 34, 0.65) 100%
+  );
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+
+[data-theme="light"] .login-visuel::after {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(237, 233, 254, 0.25) 100%
+  );
+}
+
+.login-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Masquer la lune et les étoiles en Mode Clair */
+[data-theme="light"] .svg-astre-nuit {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.login-marque-haut {
+  position: absolute;
+  top: 40px;
+  left: 48px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.login-logo-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #a78bfa, #6d28d9);
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(109, 40, 217, 0.35);
+}
+
+.login-logo-nom {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: color 0.3s ease;
+}
+
+[data-theme="light"] .login-logo-nom {
+  color: #3b0764;
+  text-shadow: none;
+}
+
+.login-message {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-surtitre {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 7px 18px;
+  background: rgba(196, 181, 253, 0.22);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+[data-theme="light"] .login-surtitre {
+  background: #4c1d95;
+  border-color: #4c1d95;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(76, 29, 149, 0.2);
+}
+
+.login-accroche {
+  margin: 0;
+  color: #ffffff;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: color 0.3s ease;
+}
+
+[data-theme="light"] .login-accroche {
+  color: #1e1b4b;
+  text-shadow: 0 2px 15px rgba(255, 255, 255, 0.95);
+}
+
+.login-slogan {
+  margin: 18px 0 0;
+  color: #f5f3ff;
+  font-size: 20px;
+  line-height: 1.6;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+[data-theme="light"] .login-slogan {
+  color: #2e1065;
+  background: transparent;
+  backdrop-filter: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 700;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.95);
+  box-shadow: none;
+}
+
+.login-formulaire {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: var(--login-form-bg);
+  transition: background 0.3s ease;
+}
+
+.login-carte {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-titre {
+  margin: 0 0 28px;
+  color: var(--texte);
+  font-size: 40px;
+  font-weight: 700;
+}
+
+[data-theme="light"] .login-titre {
+  color: #2e1065;
+}
+
+.login-label {
+  display: block;
+  margin: 18px 0 8px;
+  color: var(--texte);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+[data-theme="light"] .login-label {
+  color: #3b0764;
+}
+
+.login-champ {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  background-color: var(--login-input-bg);
+  border: 1px solid var(--login-input-border);
+  border-radius: 12px;
+  color: var(--texte);
+  caret-color: var(--texte);
+  font-size: 18px;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.06);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.login-champ::placeholder {
+  color: var(--texte-discret);
+  opacity: 0.7;
+}
+
+.login-champ:focus {
+  border-color: var(--accent-fort);
+  box-shadow: 0 0 0 3px var(--accent-fond);
+}
+
+.login-champ:-webkit-autofill,
+.login-champ:-webkit-autofill:hover,
+.login-champ:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--texte) !important;
+  -webkit-box-shadow: 0 0 0 1000px #1c1540 inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+[data-theme="light"] .login-champ:-webkit-autofill,
+[data-theme="light"] .login-champ:-webkit-autofill:hover,
+[data-theme="light"] .login-champ:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1e1b4b !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+}
+
+.login-mdp {
+  position: relative;
+}
+
+.login-mdp .login-champ {
+  padding-right: 52px;
+}
+
+.login-oeil {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 54px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--texte-discret);
+  cursor: pointer;
+}
+
+.login-oeil:hover {
+  color: var(--accent-fort);
+}
+
+.login-options {
+  display: flex;
+  justify-content: flex-end;
+  margin: 14px 0 24px;
+}
+
+.login-options a,
+.login-pied a {
+  color: var(--lien);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-options a:hover,
+.login-pied a:hover {
+  color: var(--lien-survol);
+  text-decoration: underline;
+}
+
+.login-bouton {
+  width: 100%;
+  height: 54px;
+  background: linear-gradient(135deg, #c4b5fd, #a78bfa);
+  border: none;
+  border-radius: 12px;
+  color: #120d2b;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+[data-theme="light"] .login-bouton {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.28);
+}
+
+.login-bouton:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.login-bouton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.login-pied {
+  margin: 26px 0 0;
+  color: var(--texte-discret);
+  font-size: 17px;
+  text-align: center;
+}
+
+/* ---------- 15. RESPONSIVE ---------- */
 @media (max-width: 900px) {
   .tableau {
     grid-template-columns: repeat(4, 260px);
@@ -1323,6 +1684,14 @@ body {
 
   .entete-recherche input {
     width: 100%;
+  }
+
+  .login-visuel {
+    display: none;
+  }
+
+  .login-formulaire {
+    min-height: 100vh;
   }
 }
 

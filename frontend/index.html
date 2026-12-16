@@ -3,14 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="TaskFlow - Gestion de projets et de tickets" />
-    <meta name="theme-color" content="#07070b" />
-
     <title>TaskFlow</title>
 
-
+   
     <script>
       (function () {
         var theme = "dark";
@@ -20,9 +16,6 @@
           theme = "dark";
         }
         document.documentElement.setAttribute("data-theme", theme);
-
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "light" ? "#f3f4fa" : "#07070b");
       })();
     </script>
   </head>
@@ -30,7 +23,7 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
 
- 
+   
     <script>
       (function () {
         var ICONE_SOLEIL =
@@ -47,11 +40,6 @@
           return racine.getAttribute("data-theme") === "light" ? "clair" : "sombre";
         }
 
-        function majBarreNavigateur() {
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", themeActuel() === "clair" ? "#f3f4fa" : "#07070b");
-        }
-
         function afficher() {
           var sombre = themeActuel() === "sombre";
           bouton.innerHTML = sombre ? ICONE_SOLEIL : ICONE_LUNE;
@@ -65,12 +53,12 @@
           try {
             localStorage.setItem("taskflow-theme", suivant);
           } catch (e) {
-
+            
           }
           afficher();
-          majBarreNavigateur();
         });
 
+        
         function placer() {
           var cible = document.querySelector(".entete-droite") || document.querySelector(".entete");
           if (cible) {
