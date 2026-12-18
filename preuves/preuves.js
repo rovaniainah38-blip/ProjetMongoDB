@@ -26,14 +26,15 @@ const afficher = (titre, utilisateur, methode, chemin, corps, reponse) => {
   console.log("Réponse     : HTTP " + reponse.statut + " " + JSON.stringify(reponse.donnees));
 };
 
-const connecter = async (email) => {
-  const { statut, donnees } = await appeler("POST", "/auth/login", null, { email, password: MOT_DE_PASSE });
+const connecter = async (email, password = MOT_DE_PASSE) => {
+  const { statut, donnees } = await appeler("POST", "/auth/login", null, { email, password });
   if (statut !== 200) throw new Error("Connexion impossible pour " + email);
   return { jeton: donnees.token, id: donnees.user.id, email };
 };
 
 (async () => {
-  const alice = await connecter("alice@uaz.mg");
+ 
+const alice = await connecter("alice@uaz.mg", "alice@2026");
   const bob = await connecter("bob@uaz.mg");
   const chloe = await connecter("chloe@uaz.mg");
   const gaby = await connecter("gaby@uaz.mg");
